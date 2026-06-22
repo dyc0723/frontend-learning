@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 这行让页面在手机上也能正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人名片</title>
+    <style>
+        /* ============================================
+               CSS 从这里开始
+               写法：选择器 { 属性: 值; }
+               选择器 = 你要给哪个元素加样式
+               属性 = 你要改什么（颜色、大小、位置...）
+               ============================================ */
+
+        /* 给整个页面设置背景色和字体 */
+        body {
+            /* background-color 背景颜色 */
+            background-color: #f0f2f5;
+            /* font-family 字体 */
+            font-family: "Microsoft YaHei", sans-serif;
+            /* 让页面内容居中 */
+            display: flex;
+            justify-content: center;
+            /* 垂直居中，100vh 意思是"占满整个屏幕高度" */
+            align-items: center;
+            min-height: 100vh;
+            /* 去掉页面默认的外边距 */
+            margin: 0;
+            /* 内边距，防止手机上看的时候贴边 */
+            padding: 20px;
+            /* box-sizing 让 padding 不会撑大元素 */
+            box-sizing: border-box;
+        }
+
+        /*
+           卡片容器
+           .xxx 表示"类选择器"——给HTML元素加 class="card" 就会应用这个样式
+        */
+        .card {
+            /* 白色背景 */
+            background-color: #ffffff;
+            /* 圆角，数值越大越圆 */
+            border-radius: 16px;
+            /* 阴影：水平偏移 垂直偏移 模糊度 颜色 */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            /* 内边距（上下 30px，左右 40px） */
+            padding: 30px 40px;
+            /* 最大宽度，超过会自动换行 */
+            max-width: 420px;
+            /* 宽度 100%，在小屏上占满 */
+            width: 100%;
+            /* 让里面的内容也居中排列 */
+            text-align: center;
+            /* 淡入动画 */
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        /* 定义一个动画：从透明到可见 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 头像图片 */
+        .avatar {
+            /* 宽度和高度一样，就是正方形 */
+            width: 120px;
+            height: 120px;
+            /* 圆角50% = 变成圆形 */
+            border-radius: 50%;
+            /* 图片覆盖整个区域，不变形 */
+            object-fit: cover;
+            /* 边框 */
+            border: 3px solid #4a90d9;
+            margin-bottom: 16px;
+        }
+
+        /* 名字 */
+        .name {
+            font-size: 24px;
+            font-weight: bold;
+            /* 文字颜色 */
+            color: #333333;
+            margin: 8px 0 4px 0;
+        }
+
+        /* 一句话介绍 */
+        .title {
+            font-size: 16px;
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        /* 分隔线 */
+        .divider {
+            /* 没有默认样式，自己画一条线 */
+            border: none;
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 20px 0;
+        }
+
+        /* 技能标签的容器 */
+        .skills {
+            display: flex;
+            /* 允许换行 */
+            flex-wrap: wrap;
+            /* 居中排列 */
+            justify-content: center;
+            /* 间距 */
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        /* 技能标签 */
+        .skill-tag {
+            background-color: #e8f0fe;
+            color: #4a90d9;
+            /* 内边距：上下6px 左右14px */
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        /* 联系方式区域 */
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* 联系方式的链接按钮 */
+        .contact a {
+            /* 去掉链接的下划线 */
+            text-decoration: none;
+            background-color: #4a90d9;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            /* 过渡动画，鼠标移上去时颜色渐变 */
+            transition: background-color 0.3s;
+        }
+
+        /* 鼠标悬停时的效果（:hover = 伪类，鼠标移到上面时触发） */
+        .contact a:hover {
+            background-color: #357abd;
+        }
+
+        /* 座右铭 */
+        .quote {
+            font-size: 14px;
+            color: #999999;
+            font-style: italic;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HTML 从这里开始
+    内容写在标签里，<标签名>内容</标签名>
+    ============================================ -->
+
+    <!-- card 是整个卡片容器 -->
+    <div class="card">
+
+        <!--
+            头像
+            src = 图片地址
+            alt = 图片加载失败时显示的文字
+        -->
+        <img
+            class="avatar"
+            src="https://api.dicebear.com/7.x/avataaars/svg?seed=student"
+            alt="头像"
+        >
+
+        <!-- 姓名 -->
+        <h1 class="name">定亦畅</h1>
+
+        <!-- 一句话介绍 -->
+        <p class="title">💻 计算机大二学生 · 正在学习前端开发</p>
+
+        <!-- 分隔线 -->
+        <hr class="divider">
+
+        <!-- 技能标签区 -->
+        <p style="color: #666; font-size: 14px; margin-bottom: 8px;">正在学</p>
+        <div class="skills">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Vue 3</span>
+            <span class="skill-tag">Git</span>
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="contact">
+            <!--
+                href = 链接地址
+                target="_blank" = 在新标签页打开
+            -->
+            <a href="https://github.com/dyc0723" target="_blank">GitHub</a>
+            <a href="mailto:你的邮箱@xx.com">联系我</a>
+        </div>
+
+        <!-- 座右铭 -->
+        <p class="quote">"千里之行，始于足下"</p>
+
+    </div>
+
+</body>
+</html>
